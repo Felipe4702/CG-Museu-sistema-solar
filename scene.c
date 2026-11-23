@@ -420,6 +420,7 @@ void desenhaSol(void)
     GLfloat semEmissao[] = {0.0f, 0.0f, 0.0f, 1.0f};
     glPushMatrix();
         glTranslatef(0.0f, ALTURA_SOL, 0.0f);
+        glRotatef(anguloRotacao * (0.6f), 0.0f, 1.0f, 0.0f);
         glScalef(RAIO_SOL, RAIO_SOL, RAIO_SOL);
         material(18.0f, 0.12f);
         glColor3f(1.0f, 0.71f, 0.10f);
