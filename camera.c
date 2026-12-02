@@ -32,7 +32,7 @@
 // ESTADO DA CAMERA
 // ------------------------------------------------------------
 
-// IA (camera): posicao inicial do visitante em coordenadas XYZ.
+//posicao inicial do visitante em coordenadas XYZ.
 static float camX = 0.0f;
 static float camY = ALTURA_VISITANTE;
 static float camZ = 25.0f;
@@ -64,7 +64,6 @@ static float limita(float valor, float minimo, float maximo)
     return valor;
 }
 
-// IA (camera): coloca a camera na entrada com perspectiva normal.
 // Tambem e chamado pela tecla R para restaurar a posicao inicial.
 void inicializaCamera(void)
 {
