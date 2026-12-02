@@ -1,6 +1,6 @@
 # Museu 3D do Sistema Solar
 
-Projeto de Computação Gráfica feito em C com OpenGL clássico, GLU e FreeGLUT. O visitante pode caminhar pela sala, ler as placas e observar os oito planetas e a Lua. Ao abrir, o Sol fica fixo no centro e os planetas já giram sobre seus pedestais. Os tamanhos, as distâncias e as velocidades são ilustrativos.
+Projeto de Computação Gráfica feito em C com OpenGL clássico, GLU e FreeGLUT. O visitante pode caminhar pela sala, ler as placas e observar os oito planetas e a Lua. Desde o início, o Sol gira no centro da sala e os planetas giram sobre seus pedestais. Os tamanhos, as distâncias e as velocidades são ilustrativos.
 
 ## Como rodar no Windows
 
@@ -46,7 +46,7 @@ Em `O`, a atualização de movimento continua aplicando os limites do visitante 
 
 ## Como as animações funcionam
 
-- **Rotação própria.** Os oito planetas e a Lua giram em torno do eixo Y desde o início. O Sol permanece fixo. O ângulo-base avança 20°/s. Cada planeta usa esse ângulo multiplicado por `0,72 + 0,045 × índice` (Mercúrio = 0, Netuno = 7). A Lua usa o fator 0,4.
+- **Rotação própria.** O Sol, os oito planetas e a Lua giram em torno de seus próprios eixos verticais (Y). O ângulo-base avança 20°/s. O Sol usa 0,6 vezes esse ângulo, o que dá 12°/s entre reinícios do ângulo-base. Seu centro permanece na mesma posição. Cada planeta usa esse ângulo multiplicado por `0,72 + 0,045 × índice` (Mercúrio = 0, Netuno = 7). A Lua usa o fator 0,4.
 - **Início das órbitas.** Ao apertar `T`, aparecem as trajetórias circulares e os pedestais descem 4 unidades a 4 unidades/s. Os ângulos orbitais começam a avançar depois que os pedestais terminam de descer, se a animação estiver ligada.
 - **Translação.** Seno e cosseno dão as posições dos planetas no plano XZ. Os raios das órbitas vão de 16 a 52,4 unidades, em passos de 5,2. De Mercúrio a Netuno, as velocidades são 13, 10,5, 8,5, 7, 5, 4, 3 e 2,4 graus/s. A Lua acompanha a posição da Terra e orbita ao redor dela a 3,2 unidades do centro, a 45°/s.
 - **Pausa e retorno.** `Espaço` congela os astros onde estão e outro toque retoma dali. Já ao desligar a translação com `T`, os ângulos orbitais são zerados na hora, inclusive o da Lua. Os planetas voltam imediatamente às posições de exposição e os pedestais sobem aos poucos, mesmo durante a pausa.
